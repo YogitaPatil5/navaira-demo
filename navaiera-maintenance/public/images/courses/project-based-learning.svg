@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1b3d"/><stop offset="1" stop-color="#241247"/></linearGradient>
+<linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7cf5"/><stop offset="1" stop-color="#5b8cff"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fd4"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+<linearGradient id="rt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7040bd"/><stop offset="1" stop-color="#3b1d6e"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5b8cff" stop-opacity="0.5"/><stop offset="1" stop-color="#5b8cff" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+</defs>
+<rect width="800" height="550" fill="url(#bg)"/>
+<rect width="800" height="550" fill="url(#grid)"/>
+<ellipse cx="400" cy="300" rx="270" ry="200" fill="url(#halo)"/>
+<g stroke="#F2B705" stroke-width="2.4" stroke-opacity="0.85" stroke-linejoin="round">
+<polygon points="400,150 500,208 400,266 300,208" fill="url(#tp)"/>
+<polygon points="300,208 400,266 400,382 300,324" fill="url(#lf)"/>
+<polygon points="500,208 400,266 400,382 500,324" fill="url(#rt)"/>
+</g>
+<g stroke="#0FA3A3" stroke-width="1.6" stroke-opacity="0.7" stroke-linejoin="round" fill="none">
+<polygon points="250,300 300,329 250,358 200,329" opacity="0.6"/>
+<polygon points="550,300 600,329 550,358 500,329" opacity="0.6"/>
+</g>
+<circle cx="235" cy="150" r="4" fill="#0FA3A3"/><circle cx="575" cy="175" r="5" fill="#F5793B"/>
+<circle cx="610" cy="400" r="4" fill="#23B26D"/><circle cx="205" cy="405" r="4" fill="#F2B705"/>
+<circle cx="640" cy="260" r="3" fill="#7A45D1"/><circle cx="170" cy="260" r="3" fill="#2563C9"/>
+</svg>

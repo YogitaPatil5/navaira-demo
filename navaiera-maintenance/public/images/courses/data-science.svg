@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1B3D"/>
+      <stop offset="55%" stop-color="#16264D"/>
+      <stop offset="100%" stop-color="#1B2F5C"/>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#2563C9"/>
+      <stop offset="100%" stop-color="#23B26D"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0FA3A3"/>
+      <stop offset="35%" stop-color="#23B26D"/>
+      <stop offset="65%" stop-color="#F2B705"/>
+      <stop offset="100%" stop-color="#F5793B"/>
+    </linearGradient>
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="640" height="440" fill="url(#bgGrad)"/>
+
+  <!-- faint grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <line x1="0" y1="110" x2="640" y2="110"/>
+    <line x1="0" y1="220" x2="640" y2="220"/>
+    <line x1="0" y1="330" x2="640" y2="330"/>
+    <line x1="160" y1="0" x2="160" y2="440"/>
+    <line x1="320" y1="0" x2="320" y2="440"/>
+    <line x1="480" y1="0" x2="480" y2="440"/>
+  </g>
+
+  <!-- soft orbs -->
+  <circle cx="540" cy="70" r="130" fill="#7A45D1" opacity="0.16"/>
+  <circle cx="60" cy="380" r="110" fill="#0FA3A3" opacity="0.14"/>
+
+  <!-- rising bar chart (data science) -->
+  <g opacity="0.95">
+    <rect x="90"  y="300" width="46" height="90"  rx="8" fill="url(#barGrad)"/>
+    <rect x="160" y="255" width="46" height="135" rx="8" fill="url(#barGrad)"/>
+    <rect x="230" y="210" width="46" height="180" rx="8" fill="url(#barGrad)"/>
+    <rect x="300" y="165" width="46" height="225" rx="8" fill="url(#barGrad)"/>
+    <rect x="370" y="120" width="46" height="270" rx="8" fill="url(#barGrad)"/>
+  </g>
+
+  <!-- neural / agentic network overlay (generative AI) -->
+  <g stroke="url(#lineGrad)" stroke-width="2.4" fill="none" opacity="0.95">
+    <path d="M113 300 L253 200 L393 235 L470 150 L520 175"/>
+    <path d="M113 300 L253 320 L393 235"/>
+    <path d="M253 200 L393 145"/>
+  </g>
+  <g>
+    <circle cx="113" cy="300" r="8" fill="#ffffff"/>
+    <circle cx="253" cy="200" r="9" fill="#ffffff"/>
+    <circle cx="253" cy="320" r="7" fill="#ffffff"/>
+    <circle cx="393" cy="235" r="9" fill="#ffffff"/>
+    <circle cx="393" cy="145" r="7" fill="#ffffff"/>
+    <circle cx="470" cy="150" r="10" fill="#F2B705"/>
+    <circle cx="520" cy="175" r="7" fill="#F5793B"/>
+  </g>
+  <circle cx="470" cy="150" r="30" fill="url(#nodeGlow)"/>
+
+  <!-- sparkle accents (gen AI) -->
+  <g fill="#ffffff">
+    <path d="M540 60 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 z" opacity="0.9"/>
+    <path d="M480 320 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" opacity="0.7"/>
+  </g>
+</svg>

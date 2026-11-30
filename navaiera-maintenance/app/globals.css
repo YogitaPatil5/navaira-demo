@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 13 27 61;
+  --ink-2: 34 50 87;
+  --muted: 89 104 138;
+  --line: 229 234 243;
+  --bg: 255 255 255;
+  --bg-soft: 246 248 252;
+  --surface: 255 255 255;
+}
+
+.dark {
+  --ink: 234 240 255;
+  --ink-2: 199 210 232;
+  --muted: 147 162 196;
+  --line: 38 49 77;
+  --bg: 11 18 32;
+  --bg-soft: 16 25 44;
+  --surface: 19 29 51;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  body {
+    @apply bg-bg text-ink antialiased;
+    overflow-x: hidden;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid theme("colors.brand.blue");
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-spectrum bg-clip-text text-transparent;
+  }
+  .container-wrap {
+    @apply mx-auto w-full max-w-wrap px-6;
+  }
+}
+
+/* Hero figure animation, ported from the original site.css (.nv-hero-figure,
+   .hf-glow, .hf-shine, .hf-particles) — a gentle continuous float on the
+   image, a pulsing glow, a diagonal light sweep, and floating particles. */
+.hero-figure {
+  animation: nvFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes nvFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+.hf-glow {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 26%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.55), transparent 62%);
+  filter: blur(12px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
+  animation: hfPulse 3.6s ease-in-out infinite;
+}
+@keyframes hfPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  50% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.hf-shine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+}
+.hf-shine::before {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -45%;
+  width: 35%;
+  height: 220%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: rotate(18deg);
+  animation: hfSweep 6s ease-in-out infinite;
+}
+@keyframes hfSweep {
+  0% {
+    left: -45%;
+  }
+  55%,
+  100% {
+    left: 135%;
+  }
+}
+
+.hf-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+.hf-particles i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 9px currentColor;
+  opacity: 0;
+  animation: hfFloatP 6s ease-in-out infinite;
+}
+.hf-particles i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, currentColor);
+}
+@keyframes hfFloatP {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.5);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  55% {
+    transform: translateY(-24px) scale(1);
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px) scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-figure,
+  .hf-glow,
+  .hf-shine::before,
+  .hf-particles i {
+    animation: none !important;
+  }
+}
